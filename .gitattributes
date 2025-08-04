@@ -1,2 +1,110 @@
+from tkinter import *
+from tkinter import messagebox
+
+
+root=Tk()
+root.title("cal")
+root.geometry("500x400")
+
+frm1=Frame(root,width=400,height=200,bd=1,relief="solid",padx=3,pady=7)
+frm2=Frame(root,width=400,height=100,bd=1,relief="sunken",padx=4,pady=7)
+frm3=Frame(root,width=400,height=50,bd=1,relief="sunken",padx=4,pady=7)
+
+var1=StringVar()
+var2=StringVar()
+var3=StringVar()
+
+def funadd(event):
+    x=int(var1.get())
+    y=int(var2.get())
+    z=x+y
+    var3.set(str(z))
+
+def funsub(event):
+     x=int(var1.get())
+     y=int(var2.get())
+     z=x-y
+     var3.set(str(z))
+
+def fundiv(event):
+    x=int(var1.get())
+    y=int(var2.get())
+    z=x/y
+    var3.set(str(z))
+
+def funmul(event):
+    x=int(var1.get())
+    y=int(var2.get())
+    z=x*y
+    var3.set(str(z))
+
+def funclr(event):
+    var1.set("")
+    var2.set("")
+    var3.set("")
+    txt1.focus_set()
+
+def funmov(event):
+    txt2.focus_set()
+
+def funcal(event):
+    but1.focus_set()
+
+def funexit(event):
+    res=messagebox.askyesno("confirmation","do you want to really exit?")
+    if res==True:
+       root.destroy()
+    else:
+         var1.set("")
+         var2.set("")
+         var3.set("")
+         txt1focus.set()
+        
+lab1=Label(frm1,text="first number")
+lab2=Label(frm1,text="second number")
+lab3=Label(frm1,text="operation")
+
+lab1.grid(row=0,column=0,sticky=W,padx=7,pady=4)
+lab2.grid(row=1,column=0,sticky=W,padx=7,pady=4)
+lab3.grid(row=2,column=0,sticky=W,padx=7,pady=4)
+
+txt1=Entry(frm1,width=10,textvariable=var1)
+txt2=Entry(frm1,width=10,textvariable=var2)
+txt3=Entry(frm1,width=10,textvariable=var3,state="disabled")
+
+txt1.grid(row=0,column=1,sticky=E+W,pady=4)
+txt2.grid(row=1,column=1,sticky=E+W,pady=4)
+txt3.grid(row=2,column=1,sticky=E+W,pady=4)
+
+but1=Button(frm2,text="add",padx=4)
+but2=Button(frm2,text="sub",padx=4)
+but3=Button(frm2,text="div",padx=4)
+but4=Button(frm2,text="mul",padx=4)
+but5=Button(frm3,text="clear")
+but6=Button(frm3,text="exit")
+
+but1.pack(side=LEFT)
+but2.pack(side=LEFT)
+but3.pack(side=LEFT)
+but4.pack(side=LEFT)
+but5.pack(side=LEFT)
+but6.pack(side=LEFT)
+
+but1.bind("<Button-1>",funadd)
+but2.bind("<Button-1>",funsub)
+but3.bind("<Button-1>",fundiv)
+but4.bind("<Button-1>",funmul)
+but5.bind("<Button-1>",funclr)
+but6.bind("<Button-1>",funexit)
+txt1.bind("<Return>",funmov)
+txt2.bind("<Return>",funcal)
+
+txt1.focus_set()
+
+frm1.pack()
+frm2.pack()
+frm3.pack()
+
+root.mainloop()
 # Auto detect text files and perform LF normalization
 * text=auto

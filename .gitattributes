@@ -106,5 +106,3 @@ frm2.pack()
 frm3.pack()
 
 root.mainloop()
-# Auto detect text files and perform LF normalization
-* text=auto
